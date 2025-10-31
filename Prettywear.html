@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pretty Wear</title>
+<style>
+/* ========== Styles (kept your original look) ========== */
+* 
+	{
+	margin:0; 
+	padding:0; 
+	box-sizing:border-box; 
+	font-family:'Poppins',sans-serif; 
+	}
+body 
+	{
+	background: lightpink; 
+	min-height:100vh; 
+	}
+header 
+	{ 
+	background: rgba(255,255,255,0.9);
+	padding:15px 40px;
+	display:flex; 
+	justify-content:space-between; 
+	align-items:center; 
+	position:sticky; 
+	top:0; 
+	z-index:10; 
+	box-shadow:0 4px 15px rgba(0,0,0,0.1); 
+	flex-wrap:wrap; 
+	gap:15px; 
+	}
+header h1 
+	{
+	color:#d63384; 
+	font-size:28px; 
+	cursor:pointer; 
+	}
+nav a 
+	{ 
+	margin-left:15px; 
+	text-decoration:none; 
+	color:#d63384; 
+	font-weight:600; 
+	cursor:pointer; 
+	}
+nav a:hover 
+	{
+	color:#ff69b4;
+	}
+.search-container 
+	{ 
+	display:flex;
+	align-items:center;
+	gap:10px; 
+	background:#fff; 
+	padding:6px 12px; 
+	border-radius:25px; 
+	box-shadow:0 2px 8px rgba(0,0,0,0.1);
+	flex:1; 
+	max-width:300px; 
+	}
+.search-container input
+	{ 
+	border:none;
+	outline:none;
+	flex:1;
+	padding:8px;
+	font-size:14px;
+	background:transparent;
+	}
+.search-container button
+	{
+	border:none;	
+	background:#d63384; 
+	color:white; 	
+	padding:8px 12px; 
+	border-radius:20px; 
+	cursor:pointer; 
+	font-weight:600; 
+	transition:0.3s; 
+	}
+.search-container button:hover 
+	{
+	background:#ff69b4; 
+	}
+section 
+	{
+	display:none; 
+	}
+#homePage, #categoryPage, #cartPage, #likePage, #productPage, #buyPage, #profilePage { padding:20px; }
+.category-title 
+	{ 
+	text-align:center; 
+	margin:20px; 	
+	font-size:24px; 	
+	color:#d63384; 
+	}
+.category-buttons 
+	{ 
+	display:flex;
+    flex:center;	
+	justify-content:center; 
+	gap:10px; 
+	margin-bottom:20px; 
+	flex-wrap:wrap; 
+	}
+.category-buttons button 
+	{ 
+	padding:8px 16px;
+	border:none; 
+	border-radius:10px; 
+	background:#d63384; 
+	color:white; 
+	font-weight:600; 
+	cursor:pointer; 
+	transition:0.3s; 
+	}
+.category-buttons button:hover 
+	{ 
+	background:#ff69b4; 
+	}
+.product-grid 
+	{ 
+	display:grid; 
+	grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+	gap:20px; 
+	padding:0 40px; 
+	justify-items:center; 
+	}
+.product-card 
+	{
+	background:#fff; 
+	border-radius:15px; 
+	box-shadow:0 6px 15px rgba(0,0,0,0.1); 
+	text-align:center; 
+	cursor:pointer; 
+	overflow:hidden; 	
+	transition:transform 0.3s; 
+	display:flex; 
+	flex-direction:column; 
+	width:200px; 
+	height:300px; 
+	position:relative; }
+.product-card:hover 
+	{ 
+	transform:scale(1.05); 
+	}
+.product-card img 
+	{ 
+	width:100%; 
+	height:65%; 
+	object-fit:cover; 
+	border-radius:15px 15px 0 0; 
+	}
+.product-card h3 
+	{ 
+	margin:4px 0; 
+	flex:1; 
+	font-size:14px; 
+	}
+.price-like 
+	{ 
+	display:flex; 
+	justify-content:space-between; 
+	align-items:center; 
+	padding:0 10px; 
+	width:100%; 
+	}
+.like-btn 
+	{ 
+	cursor:pointer; 
+	color:#d63384; 
+	font-weight:bold; 
+	font-size:14px; 
+	border:2px solid #d63384; 
+	background:white; 
+	border-radius:8px; 
+	padding:4px 8px; 
+	transition:0.3s; 
+	}
+.like-btn.liked 
+	{ 
+	background:red; 
+	color:white; 
+	border-color:red; 
+	}
+/* Product detail view */
+#productPage .product-container 
+	{ 
+	display:flex; 
+	flex-wrap:wrap; 
+	gap:40px; 
+	justify-content:center; 
+	padding:20px; 
+	}
+#productPage .product-image img 
+	{ 
+	width:300px; 
+	height:400px; 
+	object-fit:cover; 
+	border-radius:15px; 
+	box-shadow:0 5px 15px rgba(0,0,0,0.2);
+	}
+#productPage .product-details 
+	{ 
+	max-width:400px; 
+	background:white; 
+	padding:25px; 
+	border-radius:15px; 
+	box-shadow:0 5px 15px rgba(0,0,0,0.2); 
+	}
+#productPage .product-details h2 
+	{ 
+	color:#d63384;
+	}
+#productPage .product-details p 
+	{ 
+	margin:10px 0; 
+	}
+#productPage .product-details button 
+	{ 
+	margin-top:10px; 
+	padding:10px 20px; 
+	border:none; 
+	border-radius:8px; 
+	background:#d63384; 
+	color:white; 
+	font-weight:600; 
+	cursor:pointer; 
+	transition:0.3s; 
+	}
+#productPage .product-details button:hover 
+	{ 
+	background:#ff69b4; 
+	}
+.similar-title 
+	{ 
+	text-align:center; 
+	color:#d63384; 
+	margin-top:30px; 
+	font-size:22px; 
+	}
+.similar-grid 
+	{ 
+	display:grid; 
+	grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+	gap:20px; padding:20px;
+	}
+.similar-card 
+	{ 
+	background:white; 
+	border-radius:15px; 
+	box-shadow:0 5px 15px rgba(0,0,0,0.1); 
+	text-align:center; 
+	cursor:pointer; 
+	overflow:hidden; 
+	transition:0.3s; 
+	}
+.similar-card:hover 
+	{ 
+	transform:scale(1.05); 
+	}
+.similar-card img 
+	{ 
+	width:100%; 
+	height:200px; 
+	object-fit:cover; 
+	border-radius:15px 15px 0 0; 
+	}
+.similar-card h4 
+	{ 
+	margin:10px; 
+	color:#d63384; 
+	}
+/* popup for like/unlike */
+#likePopup 
+	{
+	position:fixed; 
+	top:18px; 
+	right:18px; 
+	background:#d63384; 
+	color:white; 
+	padding:10px 14px; 
+	border-radius:18px; 
+	font-weight:700; 
+	z-index:9999; 
+	display:none; 
+	box-shadow:0 6px 20px rgba(0,0,0,0.2);
+	}
+/* mini login */
+#miniLogin 
+	{ 
+	display:none; 
+	position:fixed; 
+	top:50%; 
+	left:50%; 
+	transform:translate(-50%,-50%); 
+	width:360px; 
+	background:#fff; 
+	padding:26px; 
+	border-radius:12px; 
+	box-shadow:0 5px 20px rgba(0,0,0,0.3); 
+	z-index:200; 
+	}
+#miniLogin h3 
+	{ 
+	text-align:center;
+	color:#d63384;	
+	margin-bottom:12px; 
+	}
+#miniLogin .form-group 
+	{
+	margin-bottom:12px;
+	}
+#miniLogin input, #miniLogin textarea 
+	{ 
+	width:100%; 
+	padding:10px; 
+	border-radius:8px; 
+	border:1px solid #ddd; 
+	}
+#miniLogin .btn-login 
+	{ 
+	width:100%; 
+	padding:12px; 
+	border:none; 
+	border-radius:8px; 
+	background:#d63384; 
+	color:white; 
+	font-weight:600; 
+	cursor:pointer; 
+	}
+#miniLogin .btn-login:hover 
+	{ 
+	background:#ff69b4; 
+	}
+#miniLogin .close-mini 
+	{ 
+	position:absolute; 
+	top:8px; 
+	right:10px; 
+	font-size:20px; 
+	color:#555; 
+	cursor:pointer; 
+	}
+#miniLogin p.toggleMini 
+	{ 
+	color:#d63384; 
+	text-align:center; 
+	cursor:pointer; 
+	margin-top:10px; 
+	}
+
+footer 
+{ 
+text-align:center; 
+padding:20px; 
+color:#555; 
+font-size:14px; 
+background: rgba(255,255,255,0.8); 
+margin-bottom:40px; 
+gap:10px;
+}
+
+/* Checkout summary with images */
+#orderSummary 
+	{	
+	background:white; 
+	padding:20px; 
+	border-radius:15px; 
+	box-shadow:0 5px 15px rgba(0,0,0,0.1); 
+	margin-bottom:20px; 
+	}
+.order-item 
+	{ 
+	display:flex; 
+	align-items:center; 
+	gap:15px; 
+	margin-bottom:10px; 
+	border-bottom:1px solid #eee; 
+	padding-bottom:10px; 
+	}
+.order-item img 
+	{ 
+	width:70px; 
+	height:70px; 
+	object-fit:cover; 
+	border-radius:10px; 
+	}
+.order-item p 
+	{ 
+	margin:0;
+	}
+
+/* Profile orders list */
+.profile-order 
+	{ 
+	display:flex; 
+	align-items:center; 
+	gap:12px;
+	background:white; 
+	padding:10px; 
+	border-radius:10px; 
+	box-shadow:0 3px 8px rgba(0,0,0,0.06); 
+	margin-bottom:10px; 
+	}
+.profile-order img 
+	{ 
+	width:60px; 
+	height:60px; 
+	object-fit:cover; 
+	border-radius:8px; 
+	}
+.profile-order div 
+	{ 
+	display:flex; 
+	flex-direction:column; 
+	}
+.profile-order div span 
+	{ 
+	font-weight:600; 
+	color:#d63384; 
+	}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 onclick="showPage('homePage')">Pretty Wear</h1>
+  <div class="search-container">
+    <input id="searchInput" placeholder="Search..." onkeyup="searchProducts()" />
+    <button onclick="searchProducts()">🔍</button>
+  </div>
+  <nav>
+    <a onclick="showPage('homePage')">Home</a>
+    <a onclick="showPage('categoryPage')">Category</a>
+    <a onclick="showPage('cartPage')">Cart</a>
+    <a onclick="showPage('likePage')">Like</a>
+    <a onclick="showPage('profilePage')" id="profileNav" style="display:none">Profile</a>
+    <a id="loginBtn">Login</a>
+  </nav>
+</header>
+
+<!-- like/unlike popup -->
+<div id="likePopup"></div>
+
+<!-- HOME -->
+<section id="homePage">
+  <h2 style="text-align:center;color:#d63384;margin:20px" id="welcomeMsg">Welcome to Pretty Wear!</h2>
+  <div class="category-buttons">
+  <button onclick="showPage('categoryPage')">Shop Now</button>
+  </div>
+   <center>
+  <img src="bgg.jpg" width="200px",height="200px"></img>
+  </center>
+</section>
+
+<!-- CATEGORY -->
+<section id="categoryPage">
+  <div class="category-title">Women & Kids Dresses</div>
+  <div class="category-buttons">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('women')">Women</button>
+    <button onclick="filterProducts('kids')">Kids</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- CART -->
+<section id="cartPage">
+  <h2 style="color:#d63384">Cart</h2>
+  <div class="product-grid" id="cartGrid"></div>
+</section>
+
+<!-- LIKE -->
+<section id="likePage">
+  <h2 style="color:#d63384">Liked Products</h2>
+  <div class="product-grid" id="likeGrid"></div>
+</section>
+
+<!-- PRODUCT DETAILS -->
+<section id="productPage">
+  <div class="product-container">
+    <div class="product-image"><img id="prodImg" src="" alt="product image" /></div>
+    <div class="product-details">
+      <h2 id="prodName"></h2>
+      <p id="prodDesc"></p>
+      <h3 id="prodPrice" style="color:#d63384"></h3>
+      <button id="addCartBtn" onclick="addToCart(currentProductId)">Add to Cart</button>
+      <button id="likeDetailBtn" class="like-btn" onclick="toggleLike(currentProductId, this, event)">Like</button>
+      <button onclick="buySingleProduct()">Buy Now</button>
+      <button style="background:#555" onclick="showPage('categoryPage')">Back</button>
+    </div>
+  </div>
+  <h3 class="similar-title">Similar Products</h3>
+  <div class="similar-grid" id="similarGrid"></div>
+</section>
+
+<!-- BUY / CHECKOUT -->
+<section id="buyPage" style="display:none;padding:20px">
+  <h2>Checkout</h2>
+
+  <!-- Order summary (with images) -->
+  <div id="orderSummary"></div>
+
+  <form id="buyForm" style="max-width:420px;margin:auto" onsubmit="completePurchase(event)">
+    <h3>Shipping Details</h3>
+    <label><input type="radio" name="addressChoice" value="saved" checked /> Use My Saved Address</label><br>
+    <label><input type="radio" name="addressChoice" value="new" /> Enter New Address</label><br><br>
+
+    <input id="buyName" placeholder="Full Name" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc" />
+    <input id="buyAddress" placeholder="Address" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc" />
+    <input id="buyCity" placeholder="City" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc" />
+    <input id="buyPhone" placeholder="Phone Number" required pattern="[0-9]{10}" title="Enter 10-digit phone number" style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc" />
+
+    <select id="buyPayment" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc" onchange="toggleCardFields()">
+      <option value="">Payment Method</option>
+      <option value="Credit Card">Credit Card</option>
+      <option value="Debit Card">Debit Card</option>
+      <option value="Cash on Delivery">Cash on Delivery</option>
+    </select>
+
+    <!-- Inline card inputs (hidden unless card selected) -->
+    <div id="cardFields" style="display:none">
+      <input id="cardNumber" placeholder="Card Number (16 digits)" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ccc" />
+      <input id="cardExpiry" placeholder="Expiry (MM/YY)" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ccc" />
+      <input id="cardCvv" placeholder="CVV (3 digits)" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #ccc" />
+      <div style="font-size:13px;color:#666;margin-top:6px">Card details are demo-only.</div>
+    </div>
+
+    <button type="submit" style="width:100%;padding:10px;background:#d63384;color:white;border:none;border-radius:8px;margin-top:12px">Place Order</button>
+  </form>
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" style="display:none;padding:20px">
+  <h2 style="color:#d63384">Your Profile</h2>
+  <p><strong>Name:</strong> <span id="profileName"></span></p>
+  <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+  <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+  <p><strong>Address:</strong> <span id="profileAddress"></span></p>
+
+  <h3 style="margin-top:18px;color:#d63384">Your Orders</h3>
+  <div id="profileOrders" style="margin-top:10px"></div>
+</section>
+
+<!-- Mini Login/Register Modal -->
+<div id="miniLogin">
+  <span class="close-mini" onclick="closeMini()">&times;</span>
+  <h3 id="miniTitle">Login</h3>
+
+  <div class="form-group" id="regName" style="display:none">
+    <input id="loginName" placeholder="Full Name" />
+  </div>
+
+  <div class="form-group">
+    <input id="loginEmail" placeholder="Email" />
+  </div>
+
+  <div class="form-group">
+    <input id="loginPhone" placeholder="Phone Number (10 digits)" />
+  </div>
+
+  <div class="form-group" id="regAddress" style="display:none">
+    <input id="loginAddress" placeholder="Address" />
+  </div>
+
+  <button class="btn-login" id="loginBtnAction">Submit</button>
+  <p class="toggleMini" id="toggleMini">Don't have account? Register</p>
+</div>
+<br>
+<footer>&copy; 2025 Pretty Wear. All rights reserved.</footer>
+
+<script>
+/* ========== Data & State ========== */
+const products = [
+  {id:1,name:"Floral Dress",price:500,category:"women",img:"floral_dress.jpg",desc:"Beautiful floral dress."},
+  {id:2,name:"Casual Top",price:300,category:"women",img:"casual_top.jpg",desc:"Comfortable casual top."},
+  {id:3,name:"Summer Dress",price:450,category:"women",img:"casual flower dress.jpg",desc:"Light summer dress."},
+  {id:4,name:"Kids Party Dress",price:650,category:"kids",img:"whitefrock..jpg",desc:"Cute party dress for kids."},
+  {id:5,name:"Kids Casual",price:350,category:"kids",img:"kids_casual.jpg",desc:"Comfy casual wear for kids."},
+  {id:6,name:"Evening Gown",price:1200,category:"women",img:"evening_gown.jpg",desc:"Elegant evening gown."},
+  {id:7,name:"Maxi Dress",price:700,category:"women",img:"maxi_dress.jpg",desc:"Stylish maxi dress."},
+  {id:8,name:"Short Kurthi",price:800,category:"women",img:"short_kurthi.jpg",desc:"lovely short kurthi."},
+  {id:9,name:"Kids Summer Set",price:400,category:"kids",img:"summer_dress.jpg",desc:"Cool summer set for kids."},
+  {id:10,name:"Party Gown",price:1500,category:"women",img:"party_gown.jpg",desc:"Glamorous party gown."},
+  {id:11,name:"Casual Shorts",price:250,category:"kids",img:"causal_shorts.jpg",desc:"Comfortable shorts for kids."},
+  {id:12,name:"Kids Winter Coat",price:900,category:"kids",img:"kids_winter_coat.jpg",desc:"Warm coat for winter."},
+  {id:13,name:"Silk Saree",price:2000,category:"women",img:"silk_saree.jpg",desc:"Traditional silk saree."},
+  {id:14,name:"Lehenga",price:2500,category:"women",img:"lehenga.jpg",desc:"Beautiful wedding lehenga."},
+  {id:15,name:"Kids Jacket",price:600,category:"kids",img:"kids_jacket.jpg",desc:"Cool kids jacket."},
+  {id:16,name:"Office Wear",price:950,category:"women",img:"office_wear.jpg",desc:"Professional office dress."}
+];
+
+let liked = [], cart = [], currentProductId = null;
+let isLoggedIn = false, isRegister = false;
+let currentUser = {name:'',email:'',phone:'',address:''};
+let userOrders = [];
+
+/* ========== Navigation & Init ========== */
+function showPage(id){
+  document.querySelectorAll('section').forEach(s=>s.style.display='none');
+  const el = document.getElementById(id);
+  if(el) el.style.display = 'block';
+  if(id === 'cartPage') renderCart();
+  if(id === 'likePage') renderLike();
+  if(id === 'profilePage') renderProfile();
+}
+showPage('homePage');
+
+/* ========== Product listing & search ========== */
+function filterProducts(cat){
+  const grid = document.getElementById('productGrid'); grid.innerHTML = '';
+  products.filter(p => cat === 'all' || p.category === cat).forEach(p=>{
+    grid.innerHTML += `<div class="product-card" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="${p.name}" />
+      <h3>${p.name}</h3>
+      <div class="price-like">
+        <span>Rs.${p.price}</span>
+        <button class="like-btn ${liked.includes(p.id)?'liked':''}" onclick="event.stopPropagation(); toggleLike(${p.id}, this, event)">${liked.includes(p.id)?'Unlike':'Like'}</button>
+      </div>
+    </div>`;
+  });
+}
+filterProducts('all');
+
+function searchProducts(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const grid = document.getElementById('productGrid'); grid.innerHTML = '';
+  products.filter(p => p.name.toLowerCase().includes(q)).forEach(p=>{
+    grid.innerHTML += `<div class="product-card" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="${p.name}" />
+      <h3>${p.name}</h3>
+      <div class="price-like">
+        <span>Rs.${p.price}</span>
+        <button class="like-btn ${liked.includes(p.id)?'liked':''}" onclick="event.stopPropagation(); toggleLike(${p.id}, this, event)">${liked.includes(p.id)?'Unlike':'Like'}</button>
+      </div>
+    </div>`;
+  });
+}
+
+/* ========== Like / popup / unlike from like page ========== */
+function showLikePopup(msg){
+  const p = document.getElementById('likePopup');
+  p.innerText = msg;
+  p.style.display = 'block';
+  clearTimeout(p._t);
+  p._t = setTimeout(()=> p.style.display = 'none', 1600);
+}
+
+function toggleLike(id, el, e){
+  if(liked.includes(id)){
+    liked = liked.filter(x=>x!==id);
+    if(el){ el.classList.remove('liked'); el.innerText = 'Like'; }
+    showLikePopup('💔 Removed from Liked!');
+  } else {
+    liked.push(id);
+    if(el){ el.classList.add('liked'); el.innerText = 'Unlike'; }
+    showLikePopup('💗 Added to Liked!');
+  }
+  renderLike();
+  filterProducts('all'); // refresh grid so buttons stay consistent
+}
+
+function renderLike(){
+  const grid = document.getElementById('likeGrid'); grid.innerHTML = '';
+  if(liked.length === 0){ grid.innerHTML = '<p>No liked products ❤️</p>'; return; }
+  liked.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    grid.innerHTML += `<div class="product-card" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="${p.name}" />
+      <h3>${p.name}</h3>
+      <div class="price-like">
+        <span>Rs.${p.price}</span>
+        <button class="like-btn liked" onclick="event.stopPropagation(); unlikeFromPage(${p.id})">Unlike</button>
+      </div>
+    </div>`;
+  });
+}
+
+function unlikeFromPage(id){
+  liked = liked.filter(x=>x!==id);
+  showLikePopup('💔 Removed from Liked!');
+  renderLike();
+  filterProducts('all');
+}
+
+/* ========== Mini Login/Register with validation ========== */
+const miniLogin = document.getElementById('miniLogin');
+const loginBtn = document.getElementById('loginBtn');
+const closeMiniBtn = document.querySelector('.close-mini');
+const toggleMiniBtn = document.getElementById('toggleMini');
+const loginBtnAction = document.getElementById('loginBtnAction');
+const profileNav = document.getElementById('profileNav');
+
+loginBtn.onclick = ()=> miniLogin.style.display = 'block';
+closeMiniBtn.onclick = ()=> miniLogin.style.display = 'none';
+toggleMiniBtn.onclick = ()=> toggleForm();
+
+function toggleForm(){
+  isRegister = !isRegister;
+  document.getElementById('regName').style.display = isRegister ? 'block' : 'none';
+  document.getElementById('regAddress').style.display = isRegister ? 'block' : 'none';
+  document.getElementById('miniTitle').innerText = isRegister ? 'Register' : 'Login';
+  toggleMiniBtn.innerText = isRegister ? 'Already have account? Login' : "Don't have account? Register";
+}
+
+function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+function validPhone(p){ return /^[0-9]{10}$/.test(p); }
+
+loginBtnAction.onclick = ()=>{
+  const email = document.getElementById('loginEmail').value.trim();
+  const phone = document.getElementById('loginPhone').value.trim();
+  if(!validEmail(email) || !validPhone(phone)){ alert('Enter valid email and 10-digit phone number.'); return; }
+
+  if(isRegister){
+    const name = document.getElementById('loginName').value.trim();
+    const address = document.getElementById('loginAddress').value.trim();
+    if(!name || !address){ alert('Please fill all fields'); return; }
+    currentUser = { name, email, phone, address };
+    alert('✅ Registered Successfully: ' + name);
+  } else {
+    currentUser = { name: currentUser.name || 'User', email, phone, address: currentUser.address || '' };
+    alert('✅ Logged in Successfully');
+  }
+
+  isLoggedIn = true;
+  loginBtn.innerText = 'Logout';
+  loginBtn.onclick = logoutUser;
+  profileNav.style.display = 'inline';
+  document.getElementById('welcomeMsg').innerText = `Welcome, ${currentUser.name || 'User'}!`;
+  miniLogin.style.display = 'none';
+}
+
+function logoutUser(){
+  isLoggedIn = false;
+  loginBtn.innerText = 'Login';
+  loginBtn.onclick = ()=> miniLogin.style.display = 'block';
+  profileNav.style.display = 'none';
+  currentUser = {name:'',email:'',phone:'',address:''};
+  document.getElementById('welcomeMsg').innerText = '';
+}
+
+/* ========== Product detail, cart, checkout ========== */
+function openProduct(id){
+  const prod = products.find(p=>p.id===id); if(!prod) return;
+  currentProductId = id;
+  document.getElementById('prodImg').src = prod.img;
+  document.getElementById('prodName').innerText = prod.name;
+  document.getElementById('prodDesc').innerText = prod.desc;
+  document.getElementById('prodPrice').innerText = 'Rs.' + prod.price;
+
+  const btn = document.getElementById('addCartBtn');
+  if(cart.includes(id)){ btn.innerText = 'Added to Cart'; btn.disabled = true; btn.style.background = '#555'; btn.style.cursor = 'not-allowed'; }
+  else { btn.innerText = 'Add to Cart'; btn.disabled = false; btn.style.background = '#d63384'; btn.style.cursor = 'pointer'; }
+
+  const likeBtn = document.getElementById('likeDetailBtn');
+  if(liked.includes(id)){ likeBtn.innerText = 'Unlike'; likeBtn.classList.add('liked'); } else { likeBtn.innerText = 'Like'; likeBtn.classList.remove('liked'); }
+
+  const similarGrid = document.getElementById('similarGrid'); similarGrid.innerHTML = '';
+  products.filter(p => p.category === prod.category && p.id !== id).forEach(s=>{
+    similarGrid.innerHTML += `<div class="similar-card" onclick="openProduct(${s.id})"><img src="${s.img}" alt="${s.name}"><h4>${s.name}</h4></div>`;
+  });
+
+  showPage('productPage');
+}
+
+function addToCart(id){
+  if(!cart.includes(id)){
+    cart.push(id);
+    alert('✅ Added to cart');
+    renderCart();
+    const btn = document.getElementById('addCartBtn');
+    btn.innerText = 'Added to Cart'; btn.disabled = true; btn.style.background = '#555'; btn.style.cursor = 'not-allowed';
+  }
+}
+
+function renderCart(){
+  const grid = document.getElementById('cartGrid'); grid.innerHTML = '';
+  if(cart.length === 0){ grid.innerHTML = '<p>Your cart is empty 🛒</p>'; return; }
+  let total = 0;
+  cart.forEach(id=>{
+    const p = products.find(x=>x.id===id); total += p.price;
+    grid.innerHTML += `<div class="product-card" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="${p.name}" /><h3>${p.name}</h3>
+      <div class="price-like">
+        Rs.${p.price}
+        <button onclick="event.stopPropagation(); removeFromCart(${p.id})" style="background:#555;color:white;border:none;padding:6px 10px;border-radius:8px;cursor:pointer">Remove</button>
+      </div>
+    </div>`;
+  });
+  grid.innerHTML += `<h3 style="text-align:center;color:#d63384">Total: Rs.${total}</h3>
+  <div style="text-align:center"><button onclick="goToBuyPage()" style="background:#d63384;color:white;border:none;padding:10px 20px;border-radius:8px">Buy Now</button></div>`;
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x=>x!==id); renderCart();
+  if(currentProductId === id){
+    const btn = document.getElementById('addCartBtn'); btn.innerText = 'Add to Cart'; btn.disabled = false; btn.style.background = '#d63384'; btn.style.cursor = 'pointer';
+  }
+}
+
+function goToBuyPage(){
+  if(!isLoggedIn){ alert('Please login first!'); miniLogin.style.display = 'block'; return; }
+  showPage('buyPage');
+  const summary = document.getElementById('orderSummary'); let total = 0;
+  summary.innerHTML = '<h3>Order Summary:</h3>';
+  if(cart.length === 0){ summary.innerHTML += '<p>Your cart is empty 🛒</p>'; return; }
+  cart.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    total += p.price;
+    summary.innerHTML += `<div class="order-item"><img src="${p.img}" alt="${p.name}" /><p>${p.name} - Rs.${p.price}</p></div>`;
+  });
+  summary.innerHTML += `<h3 style="text-align:right;color:#d63384">Total: Rs.${total}</h3>`;
+
+  // fill saved address
+  document.getElementById('buyName').value = currentUser.name;
+  document.getElementById('buyAddress').value = currentUser.address;
+  document.getElementById('buyPhone').value = currentUser.phone;
+
+  const radios = document.querySelectorAll('input[name="addressChoice"]');
+  radios.forEach(r => r.onclick = ()=>{
+    if(r.value === 'saved'){
+      document.getElementById('buyName').value = currentUser.name;
+      document.getElementById('buyAddress').value = currentUser.address;
+      document.getElementById('buyPhone').value = currentUser.phone;
+    } else {
+      document.getElementById('buyName').value = '';
+      document.getElementById('buyAddress').value = '';
+      document.getElementById('buyPhone').value = '';
+    }
+  });
+}
+
+function toggleCardFields(){
+  const sel = document.getElementById('buyPayment').value;
+  const card = document.getElementById('cardFields');
+  if(sel === 'Credit Card' || sel === 'Debit Card') card.style.display = 'block';
+  else card.style.display = 'none';
+}
+
+function completePurchase(e){
+  e.preventDefault();
+  if(cart.length === 0){ alert('Cart is empty!'); return; }
+
+  const name = document.getElementById('buyName').value.trim();
+  const address = document.getElementById('buyAddress').value.trim();
+  const city = document.getElementById('buyCity').value.trim();
+  const phone = document.getElementById('buyPhone').value.trim();
+  const payment = document.getElementById('buyPayment').value;
+
+  if(!name || !address || !city || !phone || !payment){ alert('Please fill all fields'); return; }
+  if(!/^[0-9]{10}$/.test(phone)){ alert('Enter valid 10-digit phone'); return; }
+
+  if(payment === 'Credit Card' || payment === 'Debit Card'){
+    const cardNum = document.getElementById('cardNumber').value.trim();
+    const expiry = document.getElementById('cardExpiry').value.trim();
+    const cvv = document.getElementById('cardCvv').value.trim();
+    if(!/^[0-9]{16}$/.test(cardNum)){ alert('Card number must be 16 digits'); return; }
+    if(!/^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(expiry)){ alert('Expiry must be MM/YY'); return; }
+    if(!/^[0-9]{3}$/.test(cvv)){ alert('CVV must be 3 digits'); return; }
+  }
+
+  // Save orders with images so profile can show them
+  const ordered = cart.map(id => products.find(p=>p.id===id));
+  userOrders.push(...ordered);
+
+  // persist the shipping details into currentUser for profile
+  currentUser.name = name; currentUser.address = address; currentUser.phone = phone;
+
+  cart = []; renderCart();
+  renderProfileOrders();
+  alert('✅ Order placed successfully!');
+  showPage('homePage');
+}
+
+/* ========== Profile (show orders with images) ========== */
+function renderProfile(){
+  if(!isLoggedIn) return;
+  document.getElementById('profileName').innerText = currentUser.name;
+  document.getElementById('profileEmail').innerText = currentUser.email;
+  document.getElementById('profilePhone').innerText = currentUser.phone;
+  document.getElementById('profileAddress').innerText = currentUser.address;
+  renderProfileOrders();
+}
+
+function renderProfileOrders(){
+  const ordersDiv = document.getElementById('profileOrders');
+  ordersDiv.innerHTML = '';
+  if(userOrders.length === 0){ ordersDiv.innerHTML = '<p>No orders yet 🛒</p>'; return; }
+  userOrders.forEach(p=>{
+    ordersDiv.innerHTML += `<div class="profile-order">
+      <img src="${p.img}" alt="${p.name}" />
+      <div>
+        <span>${p.name}</span>
+        <small>Rs.${p.price}</small>
+      </div>
+    </div>`;
+  });
+}
+
+/* ========== Helpers ========== */
+function closeMini(){ document.getElementById('miniLogin').style.display = 'none'; }
+function buySingleProduct(){ if(currentProductId !== null){ if(!cart.includes(currentProductId)) cart.push(currentProductId); goToBuyPage(); } }
+
+</script>
+</body>
+</html>
